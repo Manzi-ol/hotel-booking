@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Booking {{ booking.reference }} | Harbor Hotel{% endblock %}
+{% block content %}
+<h1>Booking {{ booking.reference }}</h1>
+<p>Status: <span class="badge">{{ booking.get_status_display }}</span></p>
+<div class="card">
+  <p><strong>Guest:</strong> {{ booking.guest }} ({{ booking.email }})</p>
+  <p><strong>Room:</strong> {{ booking.room.number }} - {{ booking.room.room_type }}</p>
+  <p><strong>Dates:</strong> {{ booking.check_in|date:"D M d, Y" }} to {{ booking.check_out|date:"D M d, Y" }}</p>
+  <p><strong>Guests:</strong> {{ booking.guests }}</p>
+  <p><strong>Total:</strong> ${{ booking.total }} for {{ booking.nights }} night(s)</p>
+</div>
+{% if booking.status == "confirmed" %}
+<form method="post" action="/bookings/{{ booking.reference }}/cancel">
+  {% csrf_token %}<button>Cancel this booking</button>
+</form>
+{% endif %}
+<p><a href="/bookings">All bookings</a></p>
+{% endblock %}

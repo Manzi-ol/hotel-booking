@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Book room {{ room.number }} | Harbor Hotel{% endblock %}
+{% block content %}
+<h1>Book room {{ room.number }}</h1>
+<p class="muted">{{ room.room_type }} - sleeps {{ room.capacity }} - ${{ room.price }} per night</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<div class="card">
+  <form method="post" action="/book/{{ room.id }}">
+    {% csrf_token %}
+    <div class="row">
+      <div><label>Guest name</label><input name="guest" required maxlength="80"></div>
+      <div><label>Email</label><input name="email" type="email" required></div>
+    </div>
+    <div class="row">
+      <div><label>Check in</label><input type="date" name="check_in" value="{{ check_in|date:'Y-m-d' }}" required></div>
+      <div><label>Check out</label><input type="date" name="check_out" value="{{ check_out|date:'Y-m-d' }}" required></div>
+      <div><label>Guests</label><input type="number" name="guests" min="1" max="{{ room.capacity }}" value="{{ guests }}"></div>
+    </div>
+    <p class="muted">{{ nights }} night(s) - estimated total ${{ total }}</p>
+    <button>Confirm booking</button>
+  </form>
+</div>
+<p><a href="/">Back to search</a></p>
+{% endblock %}

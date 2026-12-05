@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Bookings | Harbor Hotel{% endblock %}
+{% block content %}
+<h1>Reception desk</h1>
+<p class="muted">All reservations, newest dates first.</p>
+<div class="card">
+<table>
+  <tr><th>Reference</th><th>Guest</th><th>Room</th><th>Dates</th><th>Status</th><th>Actions</th></tr>
+  {% for booking in bookings %}
+  <tr>
+    <td><a href="/bookings/{{ booking.reference }}">{{ booking.reference }}</a></td>
+    <td>{{ booking.guest }}</td>
+    <td>{{ booking.room.number }}</td>
+    <td>{{ booking.check_in|date:"M d" }} - {{ booking.check_out|date:"M d" }}</td>
+    <td><span class="badge">{{ booking.get_status_display }}</span></td>
+    <td>
+      {% if booking.status == "confirmed" %}
+      <form method="post" action="/bookings/{{ booking.reference }}/cancel" style="display:inline">
+        {% csrf_token %}<button class="ghost">Cancel</button>
+      </form>
+      {% endif %}
+      <form method="post" action="/bookings/{{ booking.reference }}/delete" style="display:inline">
+        {% csrf_token %}<button class="ghost">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="6" class="muted">No bookings yet.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

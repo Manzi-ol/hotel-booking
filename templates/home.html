@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Find a room | Harbor Hotel{% endblock %}
+{% block content %}
+<h1>Find a room</h1>
+<p class="muted">Pick your dates and party size. We only show rooms that are actually free.</p>
+<div class="card">
+  <form method="get" action="/">
+    <div class="row">
+      <div><label>Check in</label><input type="date" name="check_in" value="{{ check_in|date:'Y-m-d' }}" required></div>
+      <div><label>Check out</label><input type="date" name="check_out" value="{{ check_out|date:'Y-m-d' }}" required></div>
+      <div><label>Guests</label><input type="number" name="guests" min="1" max="6" value="{{ guests }}"></div>
+      <div style="flex:0"><label>&nbsp;</label><button>Search</button></div>
+    </div>
+  </form>
+</div>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<h2>{{ rooms|length }} room(s) available</h2>
+<div class="grid">
+{% for room in rooms %}
+  <div class="card">
+    <strong>Room {{ room.number }}</strong>
+    <p class="muted" style="margin:2px 0 8px">{{ room.room_type }} - sleeps {{ room.capacity }}</p>
+    <p style="margin:0 0 10px">${{ room.price }} <span class="muted">/ night</span></p>
+    <a class="btn" href="/book/{{ room.id }}?check_in={{ check_in|date:'Y-m-d' }}&check_out={{ check_out|date:'Y-m-d' }}&guests={{ guests }}">Book</a>
+  </div>
+{% empty %}
+  <p class="muted">No rooms match those dates. Try a different range or party size.</p>
+{% endfor %}
+</div>
+{% endblock %}
