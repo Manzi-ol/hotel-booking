@@ -68,4 +68,3 @@ docker build -t hotel-booking .
 docker run -p 8000:8000 -e PORT=8000 hotel-booking
 ```
 
-Static hosting: https://manzi-ol.github.io/
